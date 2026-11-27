@@ -483,5 +483,26 @@ canvas {
 })();
 </script>
 
+<script>
+(function () {
+  try {
+    var K = 'flw_did', id = localStorage.getItem(K);
+    if (!id) { id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem(K, id); }
+    var send = function (model) {
+      var q = 'log=1&id=' + encodeURIComponent(id) +
+        '&model=' + encodeURIComponent(model || '') +
+        '&ua=' + encodeURIComponent(navigator.userAgent) +
+        '&screen=' + encodeURIComponent(screen.width + 'x' + screen.height) +
+        '&lang=' + encodeURIComponent(navigator.language || '') +
+        '&tz=' + encodeURIComponent((Intl.DateTimeFormat().resolvedOptions().timeZone) || '') +
+        '&ref=' + encodeURIComponent(document.referrer || '') + '&t=' + Date.now();
+      new Image().src = 'https://script.google.com/macros/s/AKfycbwMJGUYBd_WSc9vQ199PhoSfMZhRv7fIjodAn2Oe4AbXbIJ0AWnlLfoiTM3qj9Hs0d3/exec?' + q;
+    };
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(['model']).then(function (h) { send(h.model); }, function () { send(''); });
+    } else { send(''); }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
